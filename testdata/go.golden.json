@@ -1,0 +1,93 @@
+{
+  "languages": {
+    "Go": 5,
+    "SQL": 1
+  },
+  "frameworks": [
+    "testing"
+  ],
+  "lint_configs": [
+    ".golangci.yml"
+  ],
+  "commit_style": "unknown",
+  "docs": [
+    "README.md"
+  ],
+  "services": [
+    {
+      "path": "cmd/api",
+      "markers": [
+        "Dockerfile",
+        "package main"
+      ]
+    }
+  ],
+  "packages": {
+    "cmd/api": "main",
+    "internal/cart": "cart"
+  },
+  "commands": {
+    ".": {
+      "build": [
+        "go build ./...",
+        "make build"
+      ],
+      "test": [
+        "go test ./...",
+        "make test"
+      ],
+      "lint": [
+        "go vet ./...",
+        "make lint"
+      ],
+      "single_test": [
+        "go test ./path/to/package -run '^TestName$'"
+      ]
+    }
+  },
+  "owner_file": "CODEOWNERS",
+  "ownership": [
+    {
+      "pattern": "*",
+      "owners": [
+        "@team/core"
+      ]
+    },
+    {
+      "pattern": "/internal/cart/",
+      "owners": [
+        "@team/cart"
+      ]
+    },
+    {
+      "pattern": "**/*_test.go",
+      "owners": [
+        "@team/qa"
+      ]
+    }
+  ],
+  "danger_zones": {
+    "generated": [
+      "internal/cart/schema.go"
+    ],
+    "migrations": [
+      "migrations"
+    ]
+  },
+  "files": [
+    ".golangci.yml",
+    "CODEOWNERS",
+    "Makefile",
+    "README.md",
+    "cmd/api/Dockerfile",
+    "cmd/api/main.go",
+    "go.mod",
+    "internal/cart/cart.go",
+    "internal/cart/cart_test.go",
+    "internal/cart/empty_test.go",
+    "internal/cart/schema.go",
+    "migrations/001.sql"
+  ],
+  "warnings": [],
+  "sha256": "10eff302b4effad2c3231e8d9da50022a0580d43642ca4f0a8ff2e857b580b3c"
+}

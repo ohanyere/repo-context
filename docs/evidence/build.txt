@@ -1,0 +1,11 @@
++ go version
+go version go1.26.12 linux/amd64
++ gofmt -l commands.go main.go mcp.go mcp_test.go offline_linux_amd64_test.go owners.go render.go scan.go scan_test.go services.go
++ make build
+go build -p 1 -o repo-context .
++ golangci-lint version
+golangci-lint has version 2.16.0 built with go1.27.4 from 4142a21e on 2026-12-09T12:11:09Z
++ make lint
+go vet -p 1 -tags integration ./...
+golangci-lint run --concurrency 1 ./...
+0 issues.

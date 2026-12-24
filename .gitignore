@@ -1,0 +1,6 @@
+/repo-context
+/context.json
+/.agents/
+/.aws/
+/.codex/
+/.tools/

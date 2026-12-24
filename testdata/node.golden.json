@@ -1,0 +1,57 @@
+{
+  "languages": {
+    "JavaScript": 1,
+    "TypeScript": 2
+  },
+  "frameworks": [
+    "react",
+    "vitest"
+  ],
+  "lint_configs": [
+    "eslint.config.js"
+  ],
+  "commit_style": "unknown",
+  "docs": [],
+  "services": [
+    {
+      "path": ".",
+      "markers": [
+        "package.json"
+      ]
+    }
+  ],
+  "packages": {
+    ".": "checkout"
+  },
+  "commands": {
+    ".": {
+      "build": [
+        "npm run build"
+      ],
+      "test": [
+        "npm test"
+      ],
+      "lint": [
+        "npm run lint"
+      ],
+      "single_test": [
+        "npm test -- path/to/test"
+      ]
+    }
+  },
+  "owner_file": "",
+  "ownership": [],
+  "danger_zones": {},
+  "files": [
+    ".gitignore",
+    "__tests__/total.test.ts",
+    "eslint.config.js",
+    "package.json",
+    "src/total.ts",
+    "tsconfig.json"
+  ],
+  "warnings": [
+    "CODEOWNERS missing"
+  ],
+  "sha256": "0a67fe6fd360168e3a8388346beab698811745f121f66434d284ae480be613f0"
+}

@@ -1,0 +1,10 @@
+go version go1.26.12 linux/amd64
+model name	: Intel(R) Core(TM) i5-6300U CPU @ 2.40GHz
+REPO_CONTEXT_SCALE=1 go test -p 1 -count=1 -v -run '^TestScale$' .
+=== RUN   TestScale
+    scan_test.go:199: files=5000 scan=579.279046ms throughput=8631.42 files/s
+    scan_test.go:200: allocated_bytes=13932312 allocations=251606 heap_before_bytes=234728 heap_after_bytes=1615792
+    scan_test.go:204: test process peak RSS VmHWM:	   15192 kB
+--- PASS: TestScale (4.70s)
+PASS
+ok  	github.com/ohanyere/repo-context	4.737s

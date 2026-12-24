@@ -1,0 +1,6 @@
+build:
+	go build ./cmd/api
+test:
+	go test ./...
+lint:
+	go vet ./...

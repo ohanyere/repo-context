@@ -1,0 +1,123 @@
+{
+  "languages": {
+    "Go": 2,
+    "SQL": 1,
+    "TypeScript": 3
+  },
+  "frameworks": [
+    "testing",
+    "vitest"
+  ],
+  "lint_configs": [],
+  "commit_style": "unknown",
+  "docs": [
+    "README.md"
+  ],
+  "services": [
+    {
+      "path": "api",
+      "markers": [
+        "package main"
+      ]
+    },
+    {
+      "path": "web",
+      "markers": [
+        "package.json"
+      ]
+    }
+  ],
+  "packages": {
+    "api": "main",
+    "web": "catalog-ui"
+  },
+  "commands": {
+    "api": {
+      "build": [
+        "go build ./..."
+      ],
+      "test": [
+        "go test -race ./...",
+        "go test ./..."
+      ],
+      "lint": [
+        "go vet ./...",
+        "golangci-lint run"
+      ],
+      "single_test": [
+        "go test ./path/to/package -run '^TestName$'"
+      ]
+    },
+    "web": {
+      "build": [
+        "npm run build"
+      ],
+      "test": [
+        "npm test"
+      ],
+      "lint": [
+        "npm run lint"
+      ],
+      "single_test": [
+        "npm test -- path/to/test"
+      ]
+    }
+  },
+  "owner_file": ".github/CODEOWNERS",
+  "ownership": [
+    {
+      "pattern": "*",
+      "owners": [
+        "@catalog"
+      ]
+    },
+    {
+      "pattern": "/api/",
+      "owners": [
+        "@backend"
+      ]
+    },
+    {
+      "pattern": "/web/",
+      "owners": [
+        "@frontend"
+      ]
+    },
+    {
+      "pattern": "**/*.spec.ts",
+      "owners": [
+        "@frontend",
+        "@quality"
+      ]
+    }
+  ],
+  "danger_zones": {
+    "generated": [
+      "web/src/generated.ts"
+    ],
+    "migrations": [
+      "api/migrations"
+    ],
+    "sensitive": [
+      ".env.example"
+    ],
+    "vendored": [
+      "vendor"
+    ]
+  },
+  "files": [
+    ".github/CODEOWNERS",
+    ".github/workflows/test.yml",
+    "README.md",
+    "api/go.mod",
+    "api/main.go",
+    "api/main_test.go",
+    "api/migrations/001.sql",
+    "web/package.json",
+    "web/src/generated.ts",
+    "web/src/total.spec.ts",
+    "web/src/total.ts"
+  ],
+  "warnings": [],
+  "sha256": "b948cd3f40d568b22adf9e8afcae05f7e4066822d8514dabd444d0a18d9e4998"
+}

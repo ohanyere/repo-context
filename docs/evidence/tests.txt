@@ -1,0 +1,64 @@
+=== RUN   TestStdioProcess
+    mcp_test.go:38: subprocess only
+--- SKIP: TestStdioProcess (0.00s)
+=== RUN   TestMCP
+    mcp_test.go:100: client {"id":1,"jsonrpc":"2.0","method":"initialize","params":{"capabilities":{},"clientInfo":{"name":"example-agent","version":"1.0"},"protocolVersion":"2025-11-25"}}
+    mcp_test.go:100: server {"jsonrpc":"2.0","id":1,"result":{"capabilities":{"logging":{},"tools":{"listChanged":true}},"protocolVersion":"2025-11-25","serverInfo":{"name":"repo-context","version":"0.1.0"}}}
+    mcp_test.go:104: client {"jsonrpc":"2.0","method":"notifications/initialized","params":{}}
+    mcp_test.go:105: client {"id":2,"jsonrpc":"2.0","method":"tools/list","params":{}}
+    mcp_test.go:105: server {"jsonrpc":"2.0","id":2,"result":{"ttlMs":0,"cacheScope":"public","tools":[{"description":"Find tests by filename and package proximity","inputSchema":{"type":"object","properties":{"file":{"type":"string","description":"repository-relative source file"}},"required":["file"],"additionalProperties":false},"name":"find_related_tests","outputSchema":{"type":"object","properties":{"tests":{"type":["null","array"],"items":{"type":"string"}}},"required":["tests"],"additionalProperties":false}},{"description":"Find nearest module commands, including a single-test template. Review before use.","inputSchema":{"type":"object","properties":{"path":{"type":"string","description":"repository-relative path or . for the root"}},"required":["path"],"additionalProperties":false},"name":"get_commands","outputSchema":{"type":"object","properties":{"root":{"type":"string"},"commands":{"type":["null","object"],"properties":{"build":{"type":["null","array"],"items":{"type":"string"}},"test":{"type":["null","array"],"items":{"type":"string"}},"lint":{"type":["null","array"],"items":{"type":"string"}},"single_test":{"type":["null","array"],"items":{"type":"string"}}},"required":["build","test","lint","single_test"],"additionalProperties":false}},"required":["root","commands"],"additionalProperties":false}},{"description":"Locate generated, vendored, migration and sensitive paths","inputSchema":{"type":"object","additionalProperties":false},"name":"get_danger_zones","outputSchema":{"type":"object","properties":{"danger_zones":{"type":"object","additionalProperties":{"type":["null","array"],"items":{"type":"string"}}}},"required":["danger_zones"],"additionalProperties":false}},{"description":"Resolve the last matching CODEOWNERS rule","inputSchema":{"type":"object","properties":{"path":{"type":"string","description":"repository-relative path or . for the root"}},"required":["path"],"additionalProperties":false},"name":"get_owners","outputSchema":{"type":"object","properties":{"owners":{"type":["null","array"],"items":{"type":"string"}},"note":{"type":"string"}},"required":["owners"],"additionalProperties":false}},{"description":"Discover languages, frameworks, packages, services and key documents","inputSchema":{"type":"object","additionalProperties":false},"name":"get_repo_overview","outputSchema":{"type":"object","properties":{"languages":{"type":"object","additionalProperties":{"type":"integer"}},"frameworks":{"type":["null","array"],"items":{"type":"string"}},"services":{"type":["null","array"],"items":{"type":"object","properties":{"path":{"type":"string"},"markers":{"type":["null","array"],"items":{"type":"string"}}},"required":["path","markers"],"additionalProperties":false}},"packages":{"type":"object","additionalProperties":{"type":"string"}},"docs":{"type":["null","array"],"items":{"type":"string"}},"warnings":{"type":["null","array"],"items":{"type":"string"}}},"required":["languages","frameworks","services","packages","docs","warnings"],"additionalProperties":false}},{"description":"List service roots and their markers","inputSchema":{"type":"object","additionalProperties":false},"name":"list_services","outputSchema":{"type":"object","properties":{"services":{"type":["null","array"],"items":{"type":"object","properties":{"path":{"type":"string"},"markers":{"type":["null","array"],"items":{"type":"string"}}},"required":["path","markers"],"additionalProperties":false}}},"required":["services"],"additionalProperties":false}}]}}
+    mcp_test.go:129: client {"id":3,"jsonrpc":"2.0","method":"tools/call","params":{"arguments":{},"name":"get_repo_overview"}}
+    mcp_test.go:129: server {"jsonrpc":"2.0","id":3,"result":{"content":[{"type":"text","text":"{\"docs\":[\"README.md\"],\"frameworks\":[\"testing\",\"vitest\"],\"languages\":{\"Go\":2,\"SQL\":1,\"TypeScript\":3},\"packages\":{\"api\":\"main\",\"web\":\"catalog-ui\"},\"services\":[{\"markers\":[\"package main\"],\"path\":\"api\"},{\"markers\":[\"package.json\"],\"path\":\"web\"}],\"warnings\":[]}"}],"structuredContent":{"docs":["README.md"],"frameworks":["testing","vitest"],"languages":{"Go":2,"SQL":1,"TypeScript":3},"packages":{"api":"main","web":"catalog-ui"},"services":[{"markers":["package main"],"path":"api"},{"markers":["package.json"],"path":"web"}],"warnings":[]}}}
+    mcp_test.go:129: client {"id":4,"jsonrpc":"2.0","method":"tools/call","params":{"arguments":{},"name":"list_services"}}
+    mcp_test.go:129: server {"jsonrpc":"2.0","id":4,"result":{"content":[{"type":"text","text":"{\"services\":[{\"markers\":[\"package main\"],\"path\":\"api\"},{\"markers\":[\"package.json\"],\"path\":\"web\"}]}"}],"structuredContent":{"services":[{"markers":["package main"],"path":"api"},{"markers":["package.json"],"path":"web"}]}}}
+    mcp_test.go:129: client {"id":5,"jsonrpc":"2.0","method":"tools/call","params":{"arguments":{"path":"api/main.go"},"name":"get_commands"}}
+    mcp_test.go:129: server {"jsonrpc":"2.0","id":5,"result":{"content":[{"type":"text","text":"{\"commands\":{\"build\":[\"go build ./...\"],\"lint\":[\"go vet ./...\",\"golangci-lint run\"],\"single_test\":[\"go test ./path/to/package -run '^TestName$'\"],\"test\":[\"go test -race ./...\",\"go test ./...\"]},\"root\":\"api\"}"}],"structuredContent":{"commands":{"build":["go build ./..."],"lint":["go vet ./...","golangci-lint run"],"single_test":["go test ./path/to/package -run '^TestName$'"],"test":["go test -race ./...","go test ./..."]},"root":"api"}}}
+    mcp_test.go:129: client {"id":6,"jsonrpc":"2.0","method":"tools/call","params":{"arguments":{"path":"api/main.go"},"name":"get_owners"}}
+    mcp_test.go:129: server {"jsonrpc":"2.0","id":6,"result":{"content":[{"type":"text","text":"{\"owners\":[\"@backend\"]}"}],"structuredContent":{"owners":["@backend"]}}}
+    mcp_test.go:129: client {"id":7,"jsonrpc":"2.0","method":"tools/call","params":{"arguments":{"file":"api/main.go"},"name":"find_related_tests"}}
+    mcp_test.go:129: server {"jsonrpc":"2.0","id":7,"result":{"content":[{"type":"text","text":"{\"tests\":[\"api/main_test.go\"]}"}],"structuredContent":{"tests":["api/main_test.go"]}}}
+    mcp_test.go:129: client {"id":8,"jsonrpc":"2.0","method":"tools/call","params":{"arguments":{},"name":"get_danger_zones"}}
+    mcp_test.go:129: server {"jsonrpc":"2.0","id":8,"result":{"content":[{"type":"text","text":"{\"danger_zones\":{\"generated\":[\"web/src/generated.ts\"],\"migrations\":[\"api/migrations\"],\"sensitive\":[\".env.example\"],\"vendored\":[\"vendor\"]}}"}],"structuredContent":{"danger_zones":{"generated":["web/src/generated.ts"],"migrations":["api/migrations"],"sensitive":[".env.example"],"vendored":["vendor"]}}}}
+    mcp_test.go:129: client {"id":9,"jsonrpc":"2.0","method":"tools/call","params":{"arguments":{"path":"../escape"},"name":"get_commands"}}
+    mcp_test.go:129: server {"jsonrpc":"2.0","id":9,"result":{"content":[{"type":"text","text":"expected relative repository path"}],"isError":true}}
+    mcp_test.go:129: client {"id":10,"jsonrpc":"2.0","method":"tools/call","params":{"arguments":{"path":"/etc/passwd"},"name":"get_commands"}}
+    mcp_test.go:129: server {"jsonrpc":"2.0","id":10,"result":{"content":[{"type":"text","text":"expected relative repository path"}],"isError":true}}
+    mcp_test.go:129: client {"id":11,"jsonrpc":"2.0","method":"tools/call","params":{"arguments":{"path":"..\\x"},"name":"get_commands"}}
+    mcp_test.go:129: server {"jsonrpc":"2.0","id":11,"result":{"content":[{"type":"text","text":"expected relative repository path"}],"isError":true}}
+    mcp_test.go:129: client {"id":12,"jsonrpc":"2.0","method":"tools/call","params":{"arguments":{},"name":"get_commands"}}
+    mcp_test.go:129: server {"jsonrpc":"2.0","id":12,"result":{"content":[{"type":"text","text":"validating \"arguments\": validating root: required: missing properties: [\"path\"]"}],"isError":true}}
+    mcp_test.go:129: client {"id":13,"jsonrpc":"2.0","method":"tools/call","params":{"arguments":{},"name":"unknown"}}
+    mcp_test.go:129: server {"jsonrpc":"2.0","id":13,"error":{"code":-32602,"message":"unknown tool \"unknown\""}}
+--- PASS: TestMCP (1.27s)
+=== RUN   TestCurrentClient
+    mcp_test.go:177: protocol=2026-07-28
+--- PASS: TestCurrentClient (1.30s)
+=== RUN   TestLogRedaction
+--- PASS: TestLogRedaction (3.38s)
+=== RUN   TestOffline
+    offline_linux_amd64_test.go:23: === RUN   TestOffline
+            offline_linux_amd64_test.go:55: socket denied with EPERM
+        --- PASS: TestOffline (0.75s)
+        PASS
+--- PASS: TestOffline (2.50s)
+=== RUN   TestGolden
+=== RUN   TestGolden/go
+=== RUN   TestGolden/node
+=== RUN   TestGolden/mixed
+--- PASS: TestGolden (0.08s)
+    --- PASS: TestGolden/go (0.02s)
+    --- PASS: TestGolden/node (0.01s)
+    --- PASS: TestGolden/mixed (0.05s)
+=== RUN   TestOwners
+--- PASS: TestOwners (0.00s)
+=== RUN   TestDiscovery
+--- PASS: TestDiscovery (0.02s)
+=== RUN   TestFreshness
+--- PASS: TestFreshness (1.77s)
+=== RUN   TestBoundary
+--- PASS: TestBoundary (0.03s)
+=== RUN   TestScale
+    scan_test.go:186: make bench
+--- SKIP: TestScale (0.00s)
+PASS
+ok  	github.com/ohanyere/repo-context	11.654s

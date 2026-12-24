@@ -1,0 +1,3 @@
+* @team/core
+/internal/cart/ @team/cart
+**/*_test.go @team/qa

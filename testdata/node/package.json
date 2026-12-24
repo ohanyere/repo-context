@@ -1,0 +1,6 @@
+{
+  "name": "checkout",
+  "scripts": {"build": "tsc", "lint": "eslint .", "test": "vitest run"},
+  "dependencies": {"react": "^19.0.0"},
+  "devDependencies": {"vitest": "^3.0.0", "typescript": "^5.7.0", "eslint": "^9.0.0"}
+}
